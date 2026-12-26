@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://www.example.com/guides/descale-a-kettle",
+    "file": "article.html",
+    "headers": { "content-type": "text/html; charset=utf-8" }
+  },
+  {
+    "url": "https://app.example.com/",
+    "file": "app-shell.html",
+    "headers": { "content-type": "text/html; charset=utf-8" }
+  },
+  {
+    "url": "https://www.example.com/members/recipes",
+    "file": "members.html",
+    "headers": { "content-type": "text/html; charset=utf-8", "x-robots-tag": "googlebot: noindex, otherbot: nosnippet" }
+  }
+]

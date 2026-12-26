@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  built-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: The compiled package reads the pages of the README
+        run: |
+          node --input-type=module -e "
+            import { readFileSync } from 'node:fs';
+            import { pageFacts } from './lib/index.js';
+            for (const file of ['article', 'app-shell']) {
+              const body = readFileSync('examples/pages/' + file + '.html', 'utf8');
+              const facts = pageFacts({ contentType: 'text/html', headers: {}, body });
+              console.log(file, facts.chars, facts.shell.emptyRoot ?? '-');
+            }
+          " > facts.txt
+          cat facts.txt
+          grep -qx 'article 503 -' facts.txt
+          grep -qx 'app-shell 0 root' facts.txt

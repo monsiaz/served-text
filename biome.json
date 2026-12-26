@@ -1,0 +1,6 @@
+{
+  "files": { "includes": ["src/**", "tests/**", "examples/**", "*.json"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 120 },
+  "javascript": { "formatter": { "quoteStyle": "single" } },
+  "linter": { "rules": { "style": { "noNonNullAssertion": "off" } } }
+}
